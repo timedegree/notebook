@@ -133,7 +133,10 @@ extra_javascript:
 
 plugins:
   - rss
-  - search
+  - search:
+      # Keep instruction names intact and index TeX commands inside delimiters.
+      pipeline: []
+      separator: '[\s\u200b\u3000\-、。，．？！；\\{}()\[\]^_=]+'
   - toc:
       enabled: true
       ignore_commits: []
@@ -153,6 +156,7 @@ hooks:
   - hooks/trajectory.py
   - hooks/images.py
   - hooks/reading.py
+  - hooks/search.py
 
 nav:
   - Home:

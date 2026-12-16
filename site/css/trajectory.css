@@ -358,3 +358,35 @@
 .trajectory .traj-panel-changelog .changelog-content p {
   margin-bottom: 3px;
 }
+
+[data-md-color-scheme="slate"] .trajectory .traj-panel-changelog {
+  --md-timeline-bg-color: #1c2939;
+}
+[data-md-color-scheme="slate"] .traj-panel-changelog .timeline-wrapper::before {
+  background-image: linear-gradient(to top, var(--md-default-bg-color), var(--line) 70px);
+}
+[data-md-color-scheme="slate"] .traj-panel-changelog .timeline-dot {
+  background: var(--bar);
+}
+[data-md-color-scheme="slate"] .traj-panel-changelog .changelog-time {
+  color: var(--md-typeset-a-color);
+}
+[data-md-color-scheme="slate"] .traj-panel-changelog .changelog-content a:hover {
+  color: var(--md-typeset-a-color);
+}
+[data-md-color-scheme="slate"] .traj-panel-changelog .changelog-type {
+  color: #a9dbff;
+  background: #254563;
+}
+[data-md-color-scheme="slate"] .traj-panel-changelog .changelog-type-newpage {
+  color: #96eddd;
+  background: #1e494d;
+}
+[data-md-color-scheme="slate"] .traj-panel-changelog .changelog-type-function {
+  color: #d4c4ff;
+  background: #3c365b;
+}
+[data-md-color-scheme="slate"] .traj-panel-changelog .changelog-type-refactor {
+  color: #ffc0d8;
+  background: #503449;
+}

@@ -134,3 +134,37 @@
         content: none;
     }
 }
+/* Match the notebook theme without changing the collapsible layout. */
+.index-item-wrapper {
+    --toc-plugin-title-bg: var(--tint);
+    --toc-plugin-border: var(--line);
+    --toc-plugin-button-hover: var(--panel);
+    overflow: hidden;
+}
+.index-item-wrapper .title-wrapper button {
+    color: var(--ink);
+    font-weight: 600;
+}
+.index-item-wrapper .title-wrapper .twemoji,
+.index-item-wrapper .item-primary a:hover {
+    color: var(--md-typeset-a-color);
+}
+.index-item-wrapper .item-main-content,
+.index-item-wrapper .item-actions {
+    color: var(--muted);
+    opacity: 1;
+}
+.index-item-wrapper .item-main-content .twemoji {color: var(--md-typeset-a-color)}
+.index-item-wrapper .content-item-wrapper li:hover {background: var(--panel)}
+.index-item-wrapper :is(.note-tag,.lab-tag) {
+    color: var(--md-typeset-a-color);
+    border-color: color-mix(in srgb, var(--bar) 50%, var(--line));
+    background: var(--tint);
+}
+@media(max-width:510px) {
+    .index-item-wrapper .content-item-wrapper li {
+        grid-template-columns: min-content min-content minmax(0,1fr) auto auto;
+    }
+    .index-item-wrapper .item-actions {font-size:.77em;padding-right:10px}
+    .index-item-wrapper .item-status {padding-left:5px}
+}

@@ -156,19 +156,42 @@ async function init(){
 function codes(icon){
   const prefs={numbered:false,wrapped:false}
   const blocks=[]
+  const motions=new Set()
   for(const key of Object.keys(prefs)){
     try{prefs[key]=localStorage.getItem('td-code-'+key)==='true'}catch{}
   }
-  function updateBlocks(anchor){
+  function updateBlocks(anchor,key){
     // Earlier blocks may grow or shrink. Keep the clicked toolbar in place.
     const top=anchor?.getBoundingClientRect().top
+    const animate=anchor && !matchMedia('(prefers-reduced-motion:reduce)').matches
+    const visible=animate?all('pre.toolbar',article).filter(pre=>{
+      const r=pre.getBoundingClientRect()
+      return r.bottom>top && r.top<innerHeight
+    }).map(pre=>[pre,pre.getBoundingClientRect().height]):[]
+    for(const motion of motions)motion.cancel()
+    motions.clear()
     for(const apply of blocks)apply()
     if(anchor)window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'})
+    for(const [pre,height] of visible){
+      const code=$(':scope > code',pre)
+      const end=pre.getBoundingClientRect().height
+      const slide=key==='numbered'?(prefs.numbered?-12:12):0
+      const timing={duration:240,easing:'cubic-bezier(.22,.75,.26,1)'}
+      function play(target,frames){
+        const motion=target.animate(frames,timing)
+        motions.add(motion)
+        motion.onfinish=motion.oncancel=()=>motions.delete(motion)
+      }
+      if(Math.abs(end-height)>1){
+        play(pre,[{height:height+'px',overflow:'clip'},{height:end+'px',overflow:'clip'}])
+      }
+      play(code,[{opacity:.5,transform:'translateX('+slide+'px)'},{opacity:1,transform:'none'}])
+    }
   }
   function toggle(key,anchor){
     prefs[key]=!prefs[key]
     try{localStorage.setItem('td-code-'+key,String(prefs[key]))}catch{}
-    updateBlocks(anchor)
+    updateBlocks(anchor,key)
   }
   addEventListener('storage',event=>{
     if(event.key===null){

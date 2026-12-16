@@ -17,7 +17,7 @@ statistics: true
         <h1 class="hero-title">Hi! _(:ɜ⌋∠)_</h1>
         <p class="hero-desc">
             这里是 <strong>时度度 (TimeDegree)</strong> 的笔记本。<br>
-            用于存放 CS、Math 和 CTF 相关的专业笔记，与 <a href="https://blog.timedegree.cc">博客</a> 区分开来。
+            用于存放 <a href="cs/">CS</a>、<a href="math/">Math</a> 和 <a href="ctf/">CTF</a> 相关的专业笔记，与 <a href="https://blog.timedegree.cc">博客</a> 区分开来。
         </p>
         <div class="hero-actions">
             <a href="https://blog.timedegree.cc/about" class="md-button md-button--primary">关于我</a>

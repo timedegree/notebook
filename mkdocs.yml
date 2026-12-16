@@ -111,10 +111,10 @@ extra:
     - icon: fontawesome/solid/envelope
       link: mailto://timedegree12@gmail.com
     - icon: fontawesome/solid/rss
-      link: feed_rss_created.xml
+      link: /feed_rss_created.xml
 
 extra_css:
-  - https://gcore.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.css
+  - assets/math/katex.min.css
   - https://gcore.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css
   - css/tasklist.css
   - css/custom.css
@@ -124,10 +124,12 @@ extra_css:
   - css/admonition.css
   - css/table.css
   - css/reading.css
+  - css/article.css
 
 extra_javascript:
-  - https://gcore.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.js
+  - assets/math/katex.min.js
   - js/katex.js
+  - js/reading.js
 
 plugins:
   - rss
@@ -150,6 +152,7 @@ hooks:
   - hooks/friends.py
   - hooks/trajectory.py
   - hooks/images.py
+  - hooks/reading.py
 
 nav:
   - Home:

@@ -198,7 +198,7 @@ body[data-md-url^="index"] a.md-content__button.md-icon,
 
 /* Stat Card (click to swap card content to metrics in place) */
 .stat-card {
-    --stat-nudge: -3px;
+    --stat-ease: cubic-bezier(.22, .75, .26, 1);
     appearance: none;
     align-items: stretch;
     width: 100%;
@@ -211,7 +211,7 @@ body[data-md-url^="index"] a.md-content__button.md-icon,
 .stat-card .card-front {
     display: flex;
     flex-direction: column;
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: opacity 260ms ease 90ms, transform 380ms var(--stat-ease) 60ms;
 }
 
 .stat-card .card-stats {
@@ -222,41 +222,44 @@ body[data-md-url^="index"] a.md-content__button.md-icon,
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    padding: 1.5rem;
+    container-type: inline-size;
+    padding: 1rem .65rem;
     text-align: center;
     opacity: 0;
-    transform: translate(var(--stat-nudge), 8px);
+    transform: translateY(9px) scale(.98);
     pointer-events: none;
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: opacity 150ms ease, transform 210ms ease;
 }
 
 .stat-card.is-open .card-front {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-6px) scale(.99);
+    transition: opacity 150ms ease, transform 210ms ease;
     pointer-events: none;
 }
 
 .stat-card.is-open .card-stats {
     opacity: 1;
-    transform: translate(var(--stat-nudge), 0);
+    transform: none;
+    transition: opacity 260ms ease 90ms, transform 380ms var(--stat-ease) 60ms;
     pointer-events: auto;
 }
 
-.stats-grid {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 1.2rem;
+.stat-card .stats-grid {
+    display: grid;
+    width: min(100%, 15rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
 }
 
 .stat {
-    min-width: 2.5rem;
+    white-space: nowrap;
     text-align: center;
 }
 
 .stat-num {
     font-family: var(--md-code-font, "JetBrains Mono", monospace);
-    font-size: 1.3rem;
+    font-size: min(1.3rem, 9.8cqi);
     font-weight: 700;
     line-height: 1.1;
     color: var(--md-accent-fg-color);
@@ -271,14 +274,23 @@ body[data-md-url^="index"] a.md-content__button.md-icon,
 
 .stat-uptime {
     text-align: center;
-    font-size: 0.7rem;
+    font-size: min(.7rem, 5.6cqi);
     opacity: 0.75;
 }
 
 @media screen and (max-width: 480px) {
     .stat-num {
-        font-size: 1.1rem;
+        font-size: min(1.1rem, 9.8cqi);
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stat-card, .stat-card .card-front, .stat-card .card-stats,
+    .stat-card.is-open .card-front, .stat-card.is-open .card-stats {
+        transition: none;
+        transform: none;
+    }
+    .md-content .stat-card:hover { transform: none; }
 }
 
 /* Mobile Responsiveness */

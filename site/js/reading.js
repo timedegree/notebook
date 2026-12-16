@@ -214,6 +214,11 @@ function codes(icon){
     const lang=(box.className+' '+code.className).match(/language-([\w+-]+)/)?.[1]
     const lines=all(':scope > span[id^="__span-"]',code)
     const total=lines.length||code.textContent.trimEnd().split('\n').length
+    // Unlabelled fences are emitted as language-text by the highlighter.
+    if(total===1&&(!lang||lang==='text')){
+      pre.classList.add('td-copy-only')
+      continue
+    }
     const title=box.matches('.highlight')?$('.filename',box):null
     let nav=$('.md-code__nav',pre)
     const tools=el('div','td-tools')

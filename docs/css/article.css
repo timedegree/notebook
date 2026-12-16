@@ -38,6 +38,7 @@
 /* Code: keep the native copy target and line spans intact. */
 .td pre{scroll-margin-top:5rem}
 .td-tools,.td-wrap,.td-numbers{display:none}
+.td pre.td-copy-only .md-code__nav [data-md-type="select"]{display:none}
 .md-typeset.td pre.toolbar{background:var(--md-code-bg-color);border:1px solid var(--line);border-radius:.55rem;position:relative}
 .td pre.toolbar .td-tools{display:flex;align-items:center;gap:.6rem;height:2.1rem;margin:0 .72rem;border-bottom:1px solid var(--line);padding-right:6.6rem;font:500 .65rem/1.4 var(--md-code-font),monospace;color:var(--muted)}
 .td-tools strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}

@@ -50,7 +50,7 @@ body[data-md-color-scheme] .md-typeset .md-content__button {color:var(--muted)}
  .md-nav--primary .md-nav__container > .md-nav__link {margin:0;padding:0;line-height:inherit}
  .md-nav--primary .md-nav__container > label {align-self:stretch;align-items:center;min-width:1rem}
  .md-nav--primary.md-nav--lifted>.md-nav__list>.md-nav__item--active>.md-nav__link {
-   margin:0 0 .42rem;padding-block:0;color:var(--ink);line-height:1.5
+   margin-block:0 .42rem;padding-block:0;color:var(--ink);line-height:1.5
  }
  .md-nav--primary .md-nav__item>.md-nav__link:is(:hover,.md-nav__link--active,:has(>a.md-nav__link--active)) {
    background:var(--tint);color:var(--md-typeset-a-color)

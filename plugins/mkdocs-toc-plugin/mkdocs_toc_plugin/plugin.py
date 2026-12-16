@@ -113,7 +113,7 @@ class TocPlugin(BasePlugin):
                 if "🔒" in t:
                     detail['lock'] = True
                 details.append(detail)
-            details.sort(key=lambda x: x['update_time'], reverse=True)
+            # Preserve the chapter order declared in the page's TOC.
             item['contents'] = details
             ret.append(item)
         return ret

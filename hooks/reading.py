@@ -10,6 +10,7 @@ ICON_DIR = Path(material.__file__).parent / "templates/.icons/material"
 ICONS = (
     "wrap", "wrap-disabled", "arrow-expand-horizontal", "arrow-collapse-horizontal",
     "magnify-plus-outline", "chevron-double-down", "chevron-double-up",
+    "format-list-numbered",
 )
 trails = {}
 

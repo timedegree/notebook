@@ -181,9 +181,21 @@ function codes(icon){
       refresh()
     }
     nav.prepend(wrap);pre.prepend(tools)
+    if(lines.length){
+      const numbers=button('显示行号','td-numbers',()=>{
+        const on=pre.classList.toggle('numbered')
+        numbers.setAttribute('aria-pressed',on)
+        label(numbers,on?'隐藏行号':'显示行号')
+        refresh()
+      })
+      numbers.setAttribute('aria-pressed','false')
+      icon(numbers,'format-list-numbered')
+      code.style.setProperty('--digits',String(total).length+'ch')
+      nav.prepend(numbers)
+    }
     let fold,collapsed=total>30&&lines.length>30
     function refresh(){
-      const toolbar=!!(title||lang&&total>5||total>30||pre.classList.contains('wrapped')||code.scrollWidth>code.clientWidth+1)
+      const toolbar=!!(title||lang&&total>5||total>30||pre.matches('.wrapped,.numbered')||code.scrollWidth>code.clientWidth+1)
       pre.classList.toggle('toolbar',toolbar)
       if(title)title.hidden=toolbar
       if(!fold)return

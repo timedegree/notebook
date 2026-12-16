@@ -37,17 +37,28 @@
 
 /* Code: keep the native copy target and line spans intact. */
 .td pre{scroll-margin-top:5rem}
-.td-tools,.td-wrap{display:none}
+.td-tools,.td-wrap,.td-numbers{display:none}
 .md-typeset.td pre.toolbar{background:var(--md-code-bg-color);border:1px solid var(--line);border-radius:.55rem;position:relative}
-.td pre.toolbar .td-tools{display:flex;align-items:center;gap:.6rem;height:2.1rem;margin:0 .72rem;border-bottom:1px solid var(--line);padding-right:4.95rem;font:500 .65rem/1.4 var(--md-code-font),monospace;color:var(--muted)}
+.td pre.toolbar .td-tools{display:flex;align-items:center;gap:.6rem;height:2.1rem;margin:0 .72rem;border-bottom:1px solid var(--line);padding-right:6.6rem;font:500 .65rem/1.4 var(--md-code-font),monospace;color:var(--muted)}
 .td-tools strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .td .toolbar .md-code__nav{position:absolute;display:flex;align-items:center;top:0;right:.38rem;left:auto;height:2.1rem;background:transparent;opacity:1;box-shadow:none;padding:0;gap:.08rem}
 .td .toolbar .md-code__nav:before,.td .toolbar .md-code__nav:after{display:none}
 .td .toolbar .md-code__nav button{display:inline-flex;align-items:center;justify-content:center;color:var(--muted);width:1.55rem;height:1.55rem;border-radius:.3rem;cursor:pointer;margin:0;padding:0;opacity:1}
-.td .toolbar .md-code__nav button:hover,.td .toolbar .td-wrap[aria-pressed=true]{background:var(--tint);color:var(--md-typeset-a-color)}
-.td-wrap svg{width:1rem;fill:currentColor}
+.td .toolbar .md-code__nav button:hover,.td .toolbar :is(.td-wrap,.td-numbers)[aria-pressed=true]{background:var(--tint);color:var(--md-typeset-a-color)}
+:is(.td-wrap,.td-numbers) svg{width:1rem;fill:currentColor}
 .md-typeset.td pre.toolbar>code{border:0;background:transparent;padding:.67rem .85rem;white-space:pre;overflow:auto;border-radius:0}
 .md-typeset.td pre.wrapped>code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+.md-typeset.td pre.numbered>code{
+ position:relative;counter-reset:source-line;padding-left:calc(var(--digits) + 1.55rem);
+ --line-number:#8457aa;
+}
+[data-md-color-scheme=slate] .md-typeset.td pre.numbered>code{--line-number:#c6a0f6}
+/* Keep the gutter out of the copied text and count source lines, not wraps. */
+.td pre.numbered>code>span[id^="__span-"]::before{
+ counter-increment:source-line;content:counter(source-line);
+ position:absolute;left:.65rem;width:var(--digits);text-align:right;
+ color:var(--line-number);user-select:none;pointer-events:none;
+}
 .md-typeset.td pre.folded>code{overflow-y:hidden;mask-image:linear-gradient(black 88%,#0004 100%)}
 .td-fold{display:flex;align-items:center;justify-content:center;gap:.25rem;width:100%;cursor:pointer;font:500 .66rem/2.55 var(--md-text-font),sans-serif;color:var(--md-typeset-a-color);border-top:1px solid var(--line);text-align:center}
 .td-fold:hover{background:var(--tint)}
@@ -55,11 +66,11 @@
 @media(max-width:600px){
  .md-typeset.td pre.toolbar{margin-inline:.45rem}
  .td .toolbar .md-code__nav button{width:1.8rem;height:1.8rem}
- .td pre.toolbar .td-tools{padding-right:5.35rem}
+ .td pre.toolbar .td-tools{padding-right:7.35rem}
 }
 @media print{
  .md-typeset.td pre.folded>code{max-height:none!important;mask-image:none;overflow:visible}
- .td-fold,.td-progress,.td-wide,.td-wrap{display:none!important}
+ .td-fold,.td-progress,.td-wide,.td-wrap,.td-numbers{display:none!important}
 }
 
 /* Mathematics */

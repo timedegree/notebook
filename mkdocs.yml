@@ -123,6 +123,7 @@ extra_css:
   - css/card.css
   - css/admonition.css
   - css/table.css
+  - css/reading.css
 
 extra_javascript:
   - https://gcore.jsdelivr.net/npm/katex@0.15.1/dist/katex.min.js

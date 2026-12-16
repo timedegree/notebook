@@ -266,6 +266,14 @@ body[data-md-url^="index"] a.md-content__button.md-icon,
     font-variant-numeric: tabular-nums;
 }
 
+.stat-icon {
+    width: 1.12em;
+    height: 1.12em;
+    margin-right: .28em;
+    vertical-align: -.18em;
+    fill: currentColor;
+}
+
 .stat-label {
     margin-top: 0.15rem;
     font-size: 0.68rem;
@@ -274,7 +282,7 @@ body[data-md-url^="index"] a.md-content__button.md-icon,
 
 .stat-uptime {
     text-align: center;
-    font-size: min(.7rem, 5.6cqi);
+    font-size: min(.7rem, 5.1cqi);
     opacity: 0.75;
 }
 

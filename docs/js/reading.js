@@ -77,10 +77,10 @@ async function init(){
         inlineFits.forEach(fit=>fit())
       }
     }
-    function setWide(on,save){
+    function setWide(on,interactive){
       cancelAnimationFrame(frame)
-      const animate=save && matchMedia('(min-width:76.25em) and (prefers-reduced-motion:no-preference)').matches
-      const anchor=save && scrollY>80 && all(':scope > *',article).find(n=>n.getBoundingClientRect().bottom>innerHeight*.32)
+      const animate=interactive && matchMedia('(min-width:76.25em) and (prefers-reduced-motion:no-preference)').matches
+      const anchor=interactive && scrollY>80 && all(':scope > *',article).find(n=>n.getBoundingClientRect().bottom>innerHeight*.32)
       const before=anchor && anchor.getBoundingClientRect().top
       document.body.classList.toggle('td-moving',animate)
       document.body.classList.toggle('wide',on)
@@ -99,12 +99,10 @@ async function init(){
       wide.setAttribute('aria-pressed',on)
       label(wide,on?'恢复标准宽度':'宽屏阅读')
       icon(wide,on?'arrow-collapse-horizontal':'arrow-expand-horizontal')
-      if(save)try{localStorage.setItem('td-wide',String(on))}catch{}
     }
     sidebar.append(wide)
-    let initial=false
-    try{initial=localStorage.getItem('td-wide')==='true'}catch{}
-    setWide(initial,false)
+    try{localStorage.removeItem('td-wide')}catch{}
+    setWide(false,false)
   }
   const progress=el('div','td-progress')
   document.body.append(progress)
@@ -156,6 +154,32 @@ async function init(){
   gallery(icon)
 }
 function codes(icon){
+  const prefs={numbered:false,wrapped:false}
+  const blocks=[]
+  for(const key of Object.keys(prefs)){
+    try{prefs[key]=localStorage.getItem('td-code-'+key)==='true'}catch{}
+  }
+  function updateBlocks(anchor){
+    // Earlier blocks may grow or shrink. Keep the clicked toolbar in place.
+    const top=anchor?.getBoundingClientRect().top
+    for(const apply of blocks)apply()
+    if(anchor)window.scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'})
+  }
+  function toggle(key,anchor){
+    prefs[key]=!prefs[key]
+    try{localStorage.setItem('td-code-'+key,String(prefs[key]))}catch{}
+    updateBlocks(anchor)
+  }
+  addEventListener('storage',event=>{
+    if(event.key===null){
+      prefs.numbered=prefs.wrapped=false
+    }else{
+      const key=Object.keys(prefs).find(name=>'td-code-'+name===event.key)
+      if(!key)return
+      prefs[key]=event.newValue==='true'
+    }
+    updateBlocks()
+  })
   const draw=(btn,closed)=>{
     const svg=el('span','td-chevron')
     icon(svg,closed?'chevron-double-down':'chevron-double-up')
@@ -173,22 +197,11 @@ function codes(icon){
     if(!nav){nav=el('nav','md-code__nav');pre.prepend(nav)}
     if(title)tools.append(el('strong','',title.textContent))
     tools.append(el('span','',labels[lang]||lang||''))
-    const wrap=button('开启自动换行','td-wrap',()=>toggle(!pre.classList.contains('wrapped')))
-    function toggle(on){
-      pre.classList.toggle('wrapped',on);wrap.setAttribute('aria-pressed',on)
-      label(wrap,on?'关闭自动换行':'开启自动换行');icon(wrap,on?'wrap-disabled':'wrap')
-      if(on)code.scrollLeft=0
-      refresh()
-    }
+    const wrap=button('开启自动换行','td-wrap',()=>toggle('wrapped',pre))
     nav.prepend(wrap);pre.prepend(tools)
+    let numbers
     if(lines.length){
-      const numbers=button('显示行号','td-numbers',()=>{
-        const on=pre.classList.toggle('numbered')
-        numbers.setAttribute('aria-pressed',on)
-        label(numbers,on?'隐藏行号':'显示行号')
-        refresh()
-      })
-      numbers.setAttribute('aria-pressed','false')
+      numbers=button('显示行号','td-numbers',()=>toggle('numbered',pre))
       icon(numbers,'format-list-numbered')
       code.style.setProperty('--digits',String(total).length+'ch')
       nav.prepend(numbers)
@@ -229,7 +242,22 @@ function codes(icon){
       addEventListener('hashchange',reveal);reveal()
       nav.addEventListener('click',e=>{if(e.target.closest('[data-md-type=select]'))change(false)},true)
     }
-    toggle(false)
+    function apply(){
+      const {wrapped,numbered}=prefs
+      pre.classList.toggle('wrapped',wrapped)
+      wrap.setAttribute('aria-pressed',wrapped)
+      label(wrap,wrapped?'关闭全站自动换行':'开启全站自动换行')
+      icon(wrap,wrapped?'wrap-disabled':'wrap')
+      if(wrapped)code.scrollLeft=0
+      if(numbers){
+        pre.classList.toggle('numbered',numbered)
+        numbers.setAttribute('aria-pressed',numbered)
+        label(numbers,numbered?'隐藏全站行号':'显示全站行号')
+      }
+      refresh()
+    }
+    blocks.push(apply)
+    apply()
     new ResizeObserver(refresh).observe(box)
     document.fonts.ready.then(refresh)
   }

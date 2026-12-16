@@ -53,6 +53,10 @@
  --line-number:#8457aa;
 }
 [data-md-color-scheme=slate] .md-typeset.td pre.numbered>code{--line-number:#c6a0f6}
+.td pre.numbered>code::before{
+ content:"";position:absolute;left:calc(var(--digits) + 1.1rem);inset-block:.5rem;
+ width:1px;background:rgba(145,151,162,.32);pointer-events:none;
+}
 /* Keep the gutter out of the copied text and count source lines, not wraps. */
 .td pre.numbered>code>span[id^="__span-"]::before{
  counter-increment:source-line;content:counter(source-line);

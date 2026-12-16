@@ -15,6 +15,29 @@ function button(name,cls,action) {
   return b
 }
 const resource=fetch(new URL('../reading.json',document.currentScript.src)).then(r=>r.json())
+function formatExcerpt(item){
+  for(const table of all('table',item)){
+    const rows=all('tbody tr',table)
+    const hits=rows.filter(row=>$('mark',row))
+    const visible=new Set((hits.length?hits:rows).slice(0,3))
+    for(const row of rows)if(!visible.has(row))row.remove()
+    const scroll=el('div','td-search-table')
+    table.replaceWith(scroll)
+    scroll.append(table)
+  }
+  if(!window.katex)return
+  // Material inserts <mark> inside matching TeX. Read the whole expression
+  // before rendering and preserve the match on the resulting formula.
+  for(const node of all('span,div',item)){
+    if(node.closest('code,pre')||node.className)continue
+    const tex=node.textContent.replaceAll('\u200b','').trim()
+    const display=tex.startsWith('\\[')&&tex.endsWith('\\]')
+    if(!display&&!(tex.startsWith('\\(')&&tex.endsWith('\\)')))continue
+    const output=el($('mark',node)?'mark':'span','td-search-math')
+    katex.render(tex.slice(2,-2),output,{displayMode:display,throwOnError:false})
+    node.replaceChildren(output)
+  }
+}
 async function init(){
   const {icons,paths}=await resource
   const icon=(n,key)=>{n.innerHTML=icons[key];$('svg',n).setAttribute('aria-hidden','true')}
@@ -24,15 +47,21 @@ async function init(){
     const hint=el('kbd','td-key','/')
     search.parentNode.append(hint)
   }
-  if(result)new MutationObserver(()=>{
-    for(const h of all('.md-search-result__article h1',result)){
-      if(h.dataset.trail)continue
-      const a=h.closest('a')
-      if(!a)continue
-      const trail=paths[decodeURI(a.pathname.slice(1))]
-      if(trail)h.dataset.trail=trail
+  if(result){
+    function formatResults(){
+      for(const item of all('.md-search-result__article:not([data-formatted])',result)){
+        item.dataset.formatted='true'
+        const h=$('h1',item),a=item.closest('a')
+        if(h&&a){
+          const trail=paths[decodeURI(a.pathname.slice(1))]
+          if(trail)h.dataset.trail=trail
+        }
+        formatExcerpt(item)
+      }
     }
-  }).observe(result,{subtree:true,childList:true})
+    new MutationObserver(formatResults).observe(result,{subtree:true,childList:true})
+    formatResults()
+  }
   if(!$('[data-reading]'))return
   document.body.classList.add('reading')
   article.classList.add('td')

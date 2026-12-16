@@ -221,9 +221,8 @@ body[data-md-url^="index"] a.md-content__button.md-icon,
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
     container-type: inline-size;
-    padding: 1rem .65rem;
+    padding: .75rem .55rem;
     text-align: center;
     opacity: 0;
     transform: translateY(9px) scale(.98);
@@ -247,49 +246,56 @@ body[data-md-url^="index"] a.md-content__button.md-icon,
 
 .stat-card .stats-grid {
     display: grid;
-    width: min(100%, 15rem);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
+    width: min(100%, 13rem);
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: .23rem .65em;
+    font-size: min(.77rem, 5.4cqi);
+    line-height: 1.7;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
-.stat {
-    white-space: nowrap;
-    text-align: center;
+.stat-card .stat {
+    display: contents;
 }
 
 .stat-num {
     font-family: var(--md-code-font, "JetBrains Mono", monospace);
-    font-size: min(1.3rem, 9.8cqi);
+    font-size: 1.16em;
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1.35;
+    letter-spacing: .01em;
+    text-align: right;
     color: var(--md-accent-fg-color);
-    font-variant-numeric: tabular-nums;
 }
 
 .stat-icon {
-    width: 1.12em;
-    height: 1.12em;
-    margin-right: .28em;
-    vertical-align: -.18em;
+    flex: none;
+    width: 1.14em;
+    height: 1.14em;
+    margin-right: .52em;
+    color: var(--md-typeset-a-color);
     fill: currentColor;
 }
 
-.stat-label {
-    margin-top: 0.15rem;
-    font-size: 0.68rem;
-    opacity: 0.65;
+.stat-label, .stat-uptime {
+    display: flex;
+    align-items: center;
+    color: var(--muted);
 }
 
 .stat-uptime {
-    text-align: center;
-    font-size: min(.7rem, 5.1cqi);
-    opacity: 0.75;
+    grid-column: 1 / -1;
+    justify-content: center;
+    margin-top: .18rem;
+    padding-top: .46rem;
+    border-top: 1px solid var(--line);
+    font-size: min(.68rem, 4.9cqi);
 }
 
-@media screen and (max-width: 480px) {
-    .stat-num {
-        font-size: min(1.1rem, 9.8cqi);
-    }
+.stat-time {
+    margin-left: .4em;
 }
 
 @media (prefers-reduced-motion: reduce) {

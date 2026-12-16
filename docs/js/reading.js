@@ -99,10 +99,12 @@ async function init(){
       wide.setAttribute('aria-pressed',on)
       label(wide,on?'恢复标准宽度':'宽屏阅读')
       icon(wide,on?'arrow-collapse-horizontal':'arrow-expand-horizontal')
+      if(interactive)try{localStorage.setItem('td-wide',String(on))}catch{}
     }
     sidebar.append(wide)
-    try{localStorage.removeItem('td-wide')}catch{}
-    setWide(false,false)
+    let initial=false
+    try{initial=localStorage.getItem('td-wide')==='true'}catch{}
+    setWide(initial,false)
   }
   const progress=el('div','td-progress')
   document.body.append(progress)

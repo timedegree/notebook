@@ -118,7 +118,6 @@ html:has(.td-gallery[open]){overflow:hidden}
 .td-search-math .katex{font-size:1em;-webkit-text-stroke:0}
 .md-search-result__list mark{background:var(--tint);color:var(--md-typeset-a-color);padding:0 .08rem}
 .md-search-result__link:hover{background:var(--panel)}
-.md-content .hero-desc a{text-decoration:underline;text-decoration-color:var(--bar);text-underline-offset:.18em}
 .md-typeset.td div.arithmatex{display:block;max-width:100%;margin-inline:0;overflow:visible;padding:0}
 .md-typeset.td div.arithmatex>.katex-display{width:100%;min-width:0;max-width:100%;overflow-x:auto}
 .md-typeset.td .td-long{display:block;overflow-x:auto;max-width:100%;padding-block:.2rem}

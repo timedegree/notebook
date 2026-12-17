@@ -71,6 +71,17 @@ class ImageHookTests(unittest.TestCase):
             self.assertEqual(size, (64, 32))
             self.assertIsNotNone(cached)
 
+    def test_max_width_variant_is_resized(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "logo.png"
+            Image.new("RGBA", (740, 957), (31, 77, 121, 255)).save(source, compress_level=0)
+            size, cached = images._prepare_image(source, root, max_width=430)
+            self.assertEqual(size, (430, 556))
+            self.assertIsNotNone(cached)
+            with Image.open(cached) as optimized:
+                self.assertEqual(optimized.size, (430, 556))
+
     def test_jpeg_orientation_and_color_profile(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

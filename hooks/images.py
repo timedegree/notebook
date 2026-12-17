@@ -14,9 +14,13 @@ log = logging.getLogger("mkdocs.hooks.images")
 _images = {}
 
 
-def _prepare_image(source, cache_dir, *, favicon=False):
+LOGO_MAX_WIDTH = 430  # 2x retina for 215px max desktop hero display width
+
+
+def _prepare_image(source, cache_dir, *, favicon=False, max_width=None):
     content = source.read_bytes()
-    digest = hashlib.sha256(content + pillow_version.encode()).hexdigest()
+    variant_key = f"|w{max_width}" if max_width else ""
+    digest = hashlib.sha256(content + pillow_version.encode() + variant_key.encode()).hexdigest()
     suffix = ".png" if favicon else ".webp"
     cached = cache_dir / (digest + suffix)
     with Image.open(source) as image:
@@ -29,6 +33,9 @@ def _prepare_image(source, cache_dir, *, favicon=False):
         else:
             mode = "RGBA" if "A" in image.getbands() or "transparency" in image.info else "RGB"
             image = image.convert(mode)
+            if max_width and image.width > max_width:
+                new_height = round(image.height * max_width / image.width)
+                image = image.resize((max_width, new_height), Image.Resampling.LANCZOS)
         size = image.size
         if not cached.exists():
             temporary = cached.with_suffix(cached.suffix + ".tmp")
@@ -36,7 +43,10 @@ def _prepare_image(source, cache_dir, *, favicon=False):
                 image.save(temporary, format="PNG", optimize=True)
             else:
                 metadata = {key: image.info[key] for key in ("icc_profile", "exif") if key in image.info}
-                image.save(temporary, format="WEBP", lossless=True, exact=True, method=6, **metadata)
+                if max_width:
+                    image.save(temporary, format="WEBP", quality=88, method=6, **metadata)
+                else:
+                    image.save(temporary, format="WEBP", lossless=True, exact=True, method=6, **metadata)
             temporary.replace(cached)
     if cached.stat().st_size < len(content) * 0.95:
         return size, cached
@@ -48,6 +58,7 @@ def on_files(files, *, config, **kwargs):
     cache_dir = Path(config.config_file_path).parent / ".cache" / "image-variants-v1"
     cache_dir.mkdir(parents=True, exist_ok=True)
     favicon = str(config.theme.get("favicon", "")).lstrip("/")
+    logo_uri = str(config.theme.get("logo", "")).lstrip("/")
     original_bytes = optimized_bytes = variants = 0
     for file in list(files):
         if Path(file.src_uri).suffix.lower() not in {".png", ".jpg", ".jpeg"}:
@@ -55,7 +66,9 @@ def on_files(files, *, config, **kwargs):
         source = Path(file.abs_src_path)
         if not source.is_relative_to(Path(config.docs_dir)):
             continue
-        size, cached = _prepare_image(source, cache_dir, favicon=file.src_uri == favicon)
+        is_favicon = file.src_uri == favicon
+        max_width = LOGO_MAX_WIDTH if (not is_favicon and file.src_uri == logo_uri) else None
+        size, cached = _prepare_image(source, cache_dir, favicon=is_favicon, max_width=max_width)
         optimized_uri = file.src_uri
         if cached is not None:
             optimized_uri = file.src_uri if file.src_uri == favicon else file.src_uri + ".webp"

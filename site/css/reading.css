@@ -90,31 +90,11 @@ html body .md-typeset :is(.admonition,details) > :is(.admonition-title,summary) 
 
 .katex-display {overflow-x:auto;overflow-y:hidden;padding:.24em 0}
 
-/* Homepage */
-.md-content .hero-text h1.hero-title {display:block;font-size:clamp(1.65rem,4vw,2.8rem);line-height:1.35;margin:0 0 .65rem;background:linear-gradient(105deg,var(--md-typeset-a-color),var(--bar));background-clip:text;color:transparent}
-.md-content .hero-desc {font-size:1rem;opacity:1;line-height:1.85}
-.hero-desc strong {color:var(--md-typeset-a-color)}
-.md-content .hero-image {transform:none;position:relative;background:radial-gradient(ellipse,var(--tint),transparent 72%)}
-.md-content .hero-image img {max-width:215px;filter:drop-shadow(0 10px 14px #203d581a)}
-.md-content .hero-actions .md-button {border:1px solid var(--bar);border-radius:.48rem;color:var(--md-typeset-a-color);font-size:.76rem;padding:.48em 1.4em}
-.md-content .hero-actions .md-button--primary,.md-content .hero-actions .md-button:hover {background:var(--md-typeset-a-color);color:var(--md-default-bg-color);border-color:transparent}
-.md-content .dashboard-grid {gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.md-content .feature-card {padding:1.25rem;border:1px solid var(--line);background:var(--panel);box-shadow:0 5px 16px #122d4910}
-.md-content .feature-card:hover {border-color:var(--bar);transform:translateY(-3px)}
-.md-content .card-icon {background:var(--tint);color:var(--md-typeset-a-color);font-size:1.4rem;margin-bottom:.7rem}
-.md-content .card-title {font-size:1rem;color:var(--ink)}
-.md-content .card-desc {font-size:.76rem;color:var(--muted);opacity:1}
-
 /* Small screens */
 @media(max-width:48em){
  .md-typeset {font-size:.78rem}
  .md-typeset h1 {font-size:1.35rem}
  .md-typeset h2 {font-size:1.04rem}
- .md-content .hero-section {gap:.6rem;margin:0 0 1.45rem}
- .md-content .hero-image {width:125px}
- .md-content .hero-desc {font-size:.86rem;margin:.55rem 0 1rem}
- .md-content .feature-card {padding:1rem}
- .md-content .card-icon {width:38px;height:38px;margin-bottom:.4rem}
 }
 html body[data-md-color-scheme=slate][data-md-color-primary] {--md-typeset-a-color:#8ddaff;--md-accent-fg-color:#83d7fa}
 .md-typeset .md-code__button {color:var(--muted);opacity:.85}

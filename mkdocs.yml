@@ -101,17 +101,22 @@ markdown_extensions:
       generic: true
 
 extra:
- social:
+  social:
     - icon: fontawesome/solid/marker
       link: https://blog.timedegree.cc/
+      name: 博客
     - icon: fontawesome/brands/github
       link: https://github.com/timedegree
+      name: GitHub
     - icon: fontawesome/brands/bilibili
       link: https://space.bilibili.com/10077094
+      name: Bilibili
     - icon: fontawesome/solid/envelope
-      link: mailto://timedegree12@gmail.com
+      link: mailto:timedegree12@gmail.com
+      name: Email
     - icon: fontawesome/solid/rss
       link: /feed_rss_created.xml
+      name: RSS 订阅
 
 extra_css:
   - assets/math/katex.min.css
@@ -125,11 +130,13 @@ extra_css:
   - css/table.css
   - css/reading.css
   - css/article.css
+  - css/index.css
 
 extra_javascript:
   - assets/math/katex.min.js
   - js/katex.js
   - js/reading.js
+  - js/home.js
 
 plugins:
   - rss
@@ -180,7 +187,7 @@ nav:
       - Prefix Sum and Difference: cs/ald/pnd.md
       - High Accuracy: cs/ald/hac.md
       - Binary Search: cs/ald/bs.md
-  - Mathematic:
+  - Mathematics:
     - math/index.md
     - Mathematical Analysis:
       - Universal Concept: math/maa/uc.md
@@ -197,7 +204,7 @@ nav:
     - Pwn:
       - Stack Overflow: ctf/knowledge/Stack_Overflow.md
       - Stack Pivoting: ctf/knowledge/Stack_Pivoting.md
-      - Denfense: ctf/knowledge/Defense.md
+      - Defense: ctf/knowledge/Defense.md
       - Format String: ctf/knowledge/Format_String.md
     - Other:
       - Docker Setup: ctf/knowledge/Docker.md
